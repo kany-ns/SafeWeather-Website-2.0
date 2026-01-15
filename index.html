@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeWeather | Driver Safety Alert System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
+
+    <nav>
+        <div class="logo">SafeWeather</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#map">Hazard Map</a></li>
+            <li><a href="#gallery">Safety Gallery</a></li>
+            <li><a href="manual.html">User Manual</a></li>
+        </ul>
+        <div class="nav-controls">
+            <button id="theme-toggle">🌓 Toggle Theme</button>
+            <select id="lang-switch">
+                <option value="en">English</option>
+                <option value="bm">B. Melayu</option>
+            </select>
+        </div>
+    </nav>
+
+    <header id="home" class="hero">
+        <div class="weather-card">
+            <h1 id="txt-title">Weather Alert System</h1>
+            <h2 id="city-name">Fetching Location...</h2>
+            <div class="weather-main">
+                <span id="temp">--°C</span>
+                <p id="weather-desc">Please wait for data sync</p>
+            </div>
+            <div id="alert-box" class="alert-green">
+                <span id="alert-text">Status: Safe for Driving</span>
+            </div>
+            <button onclick="window.print()" class="print-btn">🖨️ Print Report</button>
+        </div>
+    </header>
+
+    <section id="map" class="section">
+        <h2 id="txt-map-title">Hazard Zone Map</h2>
+        <div id="map-container">
+            <div class="map-placeholder">
+                <p>Interactive Map Interface Integrated via Google Maps API</p>
+                <div class="map-legend">
+                    <span style="color:red">● High Risk</span>
+                    <span style="color:orange">● Moderate</span>
+                    <span style="color:green">● Safe</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="section">
+        <h2 id="txt-gallery-title">Safety Guidelines</h2>
+        <div class="filter-btns">
+            <button class="btn active" onclick="filterSelection('all')">Show all</button>
+            <button class="btn" onclick="filterSelection('bus')">Bus Tips</button>
+            <button class="btn" onclick="filterSelection('van')">Van Tips</button>
+        </div>
+        <div class="gallery-grid">
+            <div class="column bus show">
+                <div class="content">
+                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400" alt="Bus">
+                    <h4>Wet Road Braking</h4>
+                    <p>Techniques for heavy vehicles.</p>
+                </div>
+            </div>
+            <div class="column van show">
+                <div class="content">
+                    <img src="https://images.unsplash.com/photo-1557223562-6c77ff16210f?w=400" alt="Van">
+                    <h4>Student Safety</h4>
+                    <p>Standard boarding procedures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="chatbot-container">
+        <div id="chat-window" class="hidden">
+            <div class="chat-header">SafeWeather Assistant</div>
+            <div id="chat-content">
+                <p class="bot-msg">Hello! How can I help you today?</p>
+            </div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Type a message...">
+            </div>
+        </div>
+        <button id="chat-trigger">💬 Support</button>
+    </div>
+
+    <footer>
+        <p>© 2026 SafeWeather Project | TTS3424 IT Project Portfolio</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
